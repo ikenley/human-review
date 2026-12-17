@@ -203,10 +203,17 @@ One SSM parameter (SecureString, JSON), loaded once at Lambda startup:
 ```
 /${namespace}/${env}/human-review/config
 {
+  "issuers": [
+    { "name": "aws-sts", "kind": "machine", "issuer": "<account issuer URL>", "audience": "human-review" },
+    { "name": "auth-service", "kind": "human", "issuer": "https://cognito-idp.<region>.amazonaws.com/<pool>",
+      "audience": "<app client id>", "token_use": "id" }
+  ],
   "allowed_machine_principals": ["arn:aws:iam::924586450630:role/ik-dev-storybook-lambda"],
   "allowed_human_emails": ["approver@example.com"]
 }
 ```
+
+The trusted issuers live in the same document, so adding a non-AWS machine issuer is a config change.
 
 | Endpoint | Who |
 |---|---|

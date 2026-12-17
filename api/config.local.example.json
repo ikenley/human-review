@@ -1,0 +1,21 @@
+{
+  "issuers": [
+    {
+      "name": "aws-sts",
+      "kind": "machine",
+      "issuer": "https://REPLACE-WITH-ACCOUNT-ISSUER-FROM-enable-outbound-web-identity-federation",
+      "audience": "human-review"
+    },
+    {
+      "name": "auth-service",
+      "kind": "human",
+      "issuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_REPLACE",
+      "audience": "REPLACE-WITH-COGNITO-APP-CLIENT-ID",
+      "token_use": "id"
+    }
+  ],
+  "allowed_machine_principals": [
+    "REPLACE-WITH-THE-sub-OF-YOUR-LOCAL-IDENTITY (decode a token to see it)"
+  ],
+  "allowed_human_emails": ["you@example.com"]
+}
