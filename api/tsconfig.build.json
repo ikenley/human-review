@@ -1,0 +1,12 @@
+{
+  // Emits src only, for the Docker image. tsconfig.json (editor + typecheck)
+  // also covers tests and scripts.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "**/*.test.ts"]
+}
