@@ -1,0 +1,69 @@
+{
+  "name": "human-review-api",
+  "version": "0.1.0",
+  "description": "HumanReview API: manual approval service for workflows and agents",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "NODE_ENV=development node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "create-local-table": "node scripts/create-local-table.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test-coverage": "vitest run --coverage",
+    "check": "biome check --write",
+    "format": "biome format --write",
+    "lint": "biome lint",
+    "clean": "rm -rf dist"
+  },
+  "author": "ikenley",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ikenley/human-review"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-scheduler": "^3.1189.0",
+    "@aws-sdk/client-ses": "^3.1189.0",
+    "@aws-sdk/client-ssm": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@vendia/serverless-express": "^4.12.6",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "awilix": "^14.0.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.1",
+    "jose": "^6.3.1",
+    "morgan": "^1.12.1",
+    "uuid": "^14.0.3",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "supertest": "^7.3.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=12",
+      "onFail": "error"
+    }
+  },
+  "allowScripts": {
+    "fsevents": false
+  }
+}
