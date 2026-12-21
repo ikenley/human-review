@@ -9,6 +9,10 @@ import validator from "@rjsf/validator-ajv8";
 import { useState } from "react";
 import { API_VERSION, type ConfirmRequest, type Review } from "../types";
 import ApiErrorAlert from "./ApiErrorAlert";
+import ArrayFieldItemTemplate from "./ArrayFieldItemTemplate";
+
+/** Overrides of @rjsf/mui's templates; stable, so defined once. */
+const templates = { ArrayFieldItemTemplate };
 
 const MAX_REASON_LENGTH = 4000;
 
@@ -60,6 +64,7 @@ const DecisionForm = ({ review, onConfirm }: Props) => {
           schema={review.response_schema}
           uiSchema={uiSchema}
           validator={validator}
+          templates={templates}
           disabled={submitting !== null}
           onSubmit={({ formData }) =>
             submit({
