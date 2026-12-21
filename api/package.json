@@ -47,7 +47,7 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.11",
     "@types/aws-lambda": "^8.10.165",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
