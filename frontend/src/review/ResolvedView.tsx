@@ -8,6 +8,10 @@ import type { UiSchema } from "@rjsf/utils";
 import validator from "@rjsf/validator-ajv8";
 import { formatTime } from "../shared/formatTime";
 import type { Review } from "../types";
+import ArrayFieldItemTemplate from "./ArrayFieldItemTemplate";
+
+/** Overrides of @rjsf/mui's templates; stable, so defined once. */
+const templates = { ArrayFieldItemTemplate };
 
 const decidedBy = (review: Review) =>
   `${review.decision === "APPROVE" ? "Approved" : "Denied"} by ${
@@ -29,6 +33,7 @@ const ResolvedView = ({ review }: { review: Review }) => (
             ...(review.ui_schema as UiSchema | undefined),
             "ui:submitButtonOptions": { norender: true },
           }}
+          templates={templates}
           formData={review.response}
           validator={validator}
           readonly
