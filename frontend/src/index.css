@@ -1,0 +1,7 @@
+.markdown img {
+  max-width: 100%;
+}
+
+.markdown pre {
+  overflow-x: auto;
+}

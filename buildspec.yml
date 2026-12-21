@@ -59,10 +59,13 @@ phases:
       - docker build -t $SFN_SHIM_IMAGE_URI -f sfn-shim/Dockerfile --build-arg APP_VERSION=$IMAGE_TAG .
       - |
         if [ -d "$CWD/frontend" ]; then
-          echo "Building front-end..."
+          echo "Checking, testing and building front-end..."
           cd "$CWD/frontend"
           export VITE_VERSION=$IMAGE_TAG
           npm ci
+          npx biome ci .
+          npm run typecheck
+          npm test
           npm run build
         else
           echo "No frontend/ yet; skipping front-end build"
