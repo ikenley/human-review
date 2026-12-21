@@ -32,7 +32,7 @@
     "@aws-sdk/client-ses": "^3.1189.0",
     "@aws-sdk/client-sfn": "^3.1189.0",
     "@aws-sdk/client-ssm": "^3.1189.0",
-    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
     "@vendia/serverless-express": "^4.12.6",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
