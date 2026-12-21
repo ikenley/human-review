@@ -28,7 +28,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1189.0",
     "@aws-sdk/client-eventbridge": "^3.1189.0",
-    "@aws-sdk/client-scheduler": "^3.1189.0",
+    "@aws-sdk/client-scheduler": "^3.1193.0",
     "@aws-sdk/client-ses": "^3.1189.0",
     "@aws-sdk/client-sfn": "^3.1189.0",
     "@aws-sdk/client-ssm": "^3.1189.0",
