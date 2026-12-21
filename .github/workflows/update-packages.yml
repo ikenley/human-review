@@ -1,0 +1,54 @@
+name: update-npm-packages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "14 3 * * 1" # At 03:14 on Monday
+permissions:
+  id-token: write   # This is required for requesting the JWT
+  contents: write    # This is required for actions/checkout
+  pull-requests: write # Pull requests
+jobs:
+  update-packages:
+    name: update packages
+    runs-on: ubuntu-26.04
+    environment: cicd 
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26.x"
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE }}
+          role-session-name: updatepackagessession
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Configure CodeArtifact
+        run: > 
+          aws codeartifact login 
+          --tool npm 
+          --repository ${{ secrets.CODE_ARTIFACT_REPO }} 
+          --domain ${{ secrets.CODE_ARTIFACT_DOMAIN }} 
+          --domain-owner ${{ secrets.CODE_ARTIFACT_DOMAIN_OWNER }} 
+          --region ${{ secrets.AWS_REGION }}
+      # npm >= 12 is required by devEngines and the supply chain settings in .npmrc
+      - name: Configure npm
+        run: npm install -g npm@12.2.0
+      - name: update-api
+        run: cd api && npm update --save
+      - name: update-client
+        run: cd client && npm update --save
+      - name: update-frontend
+        run: cd frontend && npm update --save
+      - name: update-sfn-shim
+        run: cd sfn-shim && npm update --save
+      - name: Commit and create PR
+        uses: peter-evans/create-pull-request@v8
+        with:
+          title: "Update npm packages"
+          branch: "npm-update-job"
+          commit-message: "Update npm packages"
+          body: Update npm packages
