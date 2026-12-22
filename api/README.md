@@ -1,6 +1,6 @@
 # human-review-api
 
-Express + TypeScript API for HumanReview, run as a Docker image in Lambda (CloudFront → API Gateway → Lambda). See [`../PLAN.md`](../PLAN.md) for the design.
+Express + TypeScript API for HumanReview, run as a Docker image in Lambda (CloudFront → API Gateway → Lambda). See the [root README](../README.md) for the design and HTTP contract.
 
 ## Status
 
