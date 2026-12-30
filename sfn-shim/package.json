@@ -15,16 +15,16 @@
   "author": "ikenley",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
-    "@aws-sdk/client-sfn": "^3.1189.0",
+    "@aws-sdk/client-sfn": "^3.1197.0",
     "human-review-client": "file:../client"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
-    "@types/aws-lambda": "^8.10.165",
+    "@types/aws-lambda": "^8.10.166",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "devEngines": {
     "packageManager": {

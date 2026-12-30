@@ -26,15 +26,15 @@
     "url": "https://github.com/ikenley/human-review"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1189.0",
-    "@aws-sdk/client-eventbridge": "^3.1189.0",
-    "@aws-sdk/client-scheduler": "^3.1189.0",
-    "@aws-sdk/client-ses": "^3.1189.0",
-    "@aws-sdk/client-sfn": "^3.1189.0",
-    "@aws-sdk/client-ssm": "^3.1189.0",
-    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1197.0",
+    "@aws-sdk/client-eventbridge": "^3.1197.0",
+    "@aws-sdk/client-scheduler": "^3.1197.0",
+    "@aws-sdk/client-ses": "^3.1197.0",
+    "@aws-sdk/client-sfn": "^3.1197.0",
+    "@aws-sdk/client-ssm": "^3.1197.0",
+    "@aws-sdk/lib-dynamodb": "^3.1197.0",
     "@vendia/serverless-express": "^4.12.6",
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "awilix": "^14.0.2",
     "cors": "^2.8.6",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
-    "@types/aws-lambda": "^8.10.165",
+    "@types/aws-lambda": "^8.10.166",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/morgan": "^1.9.10",
@@ -56,7 +56,7 @@
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "5.1.2",
     "supertest": "^7.3.2",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.1"
   },
   "devEngines": {
